@@ -1,0 +1,21 @@
+module tb_vending;
+    reg clk, reset, coin;
+    wire coffee;
+
+    vending_machine uut (clk, reset, coin, coffee);
+
+    always #5 clk = ~clk;
+
+    initial begin
+        clk = 0; reset = 1; coin = 0;
+        #10 reset = 0;
+        
+        // కాయిన్స్ వేయడం
+        #10 coin = 1; 
+        #10 coin = 0;
+        #20 coin = 1; 
+        #10 coin = 0;
+        
+        #20 $finish;
+    end
+endmodule

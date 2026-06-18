@@ -1,0 +1,26 @@
+module vending_machine (
+    input clk, reset,
+    input coin,       
+    output reg coffee    
+);
+    parameter IDLE=0, S5=1, S10=2;
+    reg [1:0] state;
+
+    always @(posedge clk) begin
+        if (reset) begin
+            state <= IDLE;
+            coffee <= 0;
+        end else begin
+            case (state)
+                IDLE: if (coin) state <= S5;
+                S5:   if (coin) state <= S10;
+                S10:  begin coffee <= 1; state <= IDLE; end
+            endcase
+        end
+    end
+    
+        initial begin
+        $dumpfile("dump.vcd");
+        $dumpvars(0, vending_machine);
+    end
+endmodule
