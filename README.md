@@ -16,9 +16,6 @@ A Verilog implementation of a Vending Machine controller using a Finite State Ma
 - Simulated using Icarus Verilog and visualized using GTKWave.
 - Verified state transitions for various input combinations.
 
-## FSM State Diagram
-![FSM Diagram](Vending_FSM.png)
-
 ## Simulation Waveform
 ![Waveform](Vendingmachine_waveform.png)
 
